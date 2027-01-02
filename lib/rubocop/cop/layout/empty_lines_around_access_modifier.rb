@@ -61,7 +61,7 @@ module RuboCop
 
         def on_class(node)
           @class_or_module_def_first_line = if node.parent_class
-                                              node.parent_class.first_line
+                                              node.parent_class.last_line
                                             else
                                               node.source_range.first_line
                                             end

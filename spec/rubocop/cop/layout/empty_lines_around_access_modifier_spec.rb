@@ -177,6 +177,19 @@ RSpec.describe RuboCop::Cop::Layout::EmptyLinesAroundAccessModifier, :config do
         RUBY
       end
 
+      it 'accepts missing blank line when specifying a superclass that spans multiple lines' do
+        expect_no_offenses(<<~RUBY)
+          class Foo < bar(
+            baz
+          )
+            #{access_modifier}
+
+            def do_something
+            end
+          end
+        RUBY
+      end
+
       it 'accepts missing blank line when specifying `self` that breaks the line' do
         expect_no_offenses(<<~RUBY)
           class <<
@@ -638,6 +651,18 @@ RSpec.describe RuboCop::Cop::Layout::EmptyLinesAroundAccessModifier, :config do
 
   context 'EnforcedStyle is `only_before`' do
     let(:cop_config) { { 'EnforcedStyle' => 'only_before' } }
+
+    it 'accepts missing blank line before an access modifier at the beginning of a class with a superclass that spans multiple lines' do
+      expect_no_offenses(<<~RUBY)
+        class Foo < bar(
+          baz
+        )
+          private
+          def do_something
+          end
+        end
+      RUBY
+    end
 
     context 'when empty lines around block bodies are required' do
       let(:other_cops) do
